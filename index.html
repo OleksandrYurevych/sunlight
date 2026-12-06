@@ -315,6 +315,36 @@ footer strong{color:var(--gold)}
     </div>
   </section>
 
+
+  <section class="info-section" id="world-webcams" aria-labelledby="world-webcams-title">
+    <h2 class="section-title" id="world-webcams-title">🔴 World Live Webcams</h2>
+    <p class="section-subtitle">Explore public live cameras around the world. Search for a country or city and discover available streams for free.</p>
+    <form action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer" style="max-width:700px;margin:0 auto 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center" id="webcam-search-form">
+      <label style="flex:1 1 160px;color:#ffd76a">Country<input id="webcam-country" type="text" placeholder="e.g. Spain" style="box-sizing:border-box;width:100%;padding:12px;margin-top:6px;border:1px solid #405774;border-radius:10px;background:#10243a;color:white;font:inherit"></label>
+      <label style="flex:1 1 160px;color:#ffd76a">City<input id="webcam-city" type="text" placeholder="e.g. Barcelona" style="box-sizing:border-box;width:100%;padding:12px;margin-top:6px;border:1px solid #405774;border-radius:10px;background:#10243a;color:white;font:inherit"></label>
+      <input type="hidden" name="q" id="webcam-query">
+      <button type="submit" style="align-self:end;padding:12px 18px;border:0;border-radius:10px;background:#e5bf68;color:#071222;font:inherit;font-weight:bold;cursor:pointer">Find live webcams ↗</button>
+    </form>
+    <div class="info-grid">
+      <a class="info-card" href="https://worldcam.tv/" target="_blank" rel="noopener noreferrer">
+        <div class="info-icon" aria-hidden="true">🌍</div><h3>Webcams by Country &amp; City</h3>
+        <p>Browse public live webcams by country, city and category with WorldCam.</p><span class="visit">BROWSE LIVE CAMERAS ↗</span>
+      </a>
+      <a class="info-card" href="https://overlookcams.com/" target="_blank" rel="noopener noreferrer">
+        <div class="info-icon" aria-hidden="true">🏙️</div><h3>Cities &amp; Nature Live</h3>
+        <p>Discover city squares, beaches, wildlife and scenic public streams with Overlook Cams.</p><span class="visit">WATCH LIVE ↗</span>
+      </a>
+      <a class="info-card" href="https://camsphere.live/webcams/" target="_blank" rel="noopener noreferrer">
+        <div class="info-icon" aria-hidden="true">📹</div><h3>Global Webcam Directory</h3>
+        <p>Find public live streams by country and city with CamSphere.</p><span class="visit">EXPLORE WEBCAMS ↗</span>
+      </a>
+    </div>
+    <p class="section-subtitle" style="margin-top:20px;font-size:13px">External providers host the streams. Availability, delays and coverage vary; not every location has a public camera.</p>
+    <script>
+    (()=>{const form=document.getElementById('webcam-search-form');form.addEventListener('submit',e=>{const country=document.getElementById('webcam-country').value.trim(),city=document.getElementById('webcam-city').value.trim();if(!country&&!city){e.preventDefault();document.getElementById('webcam-country').focus();return;}document.getElementById('webcam-query').value=[city,country,'public live webcam','(site:worldcam.tv OR site:overlookcams.com OR site:camsphere.live)'].filter(Boolean).join(' ');});})();
+    </script>
+  </section>
+
 </main>
 
 <footer>
