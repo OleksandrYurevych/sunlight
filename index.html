@@ -186,6 +186,12 @@ footer strong{color:var(--gold)}
   .country-grid{grid-template-columns:1fr}
   #globe-container{width:94vw;height:94vw;min-height:290px}
 }
+
+.globe-flag{position:relative;width:0;height:0;pointer-events:none}
+.globe-flag a{position:absolute;left:4px;bottom:4px;display:block;width:22px;line-height:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 1px 2px #000);border-radius:2px}
+.globe-flag img{display:block;width:100%;height:auto;max-height:18px;object-fit:contain;border-radius:2px;outline:1px solid #ffffff80}
+.globe-flag a:hover,.globe-flag a:focus-visible{z-index:2;transform:scale(1.25)}
+@media(max-width:500px){.globe-flag a{width:16px;left:3px;bottom:3px}}
 </style>
 </head>
 
@@ -205,7 +211,7 @@ footer strong{color:var(--gold)}
   </section>
 
   <p class="globe-hint">
-    Drag to rotate the Earth · Scroll to zoom · Click a golden marker to visit a country community
+    Drag to rotate the Earth · Scroll to zoom · Tap a flag or golden marker to visit a country community
   </p>
 
   <section id="countries">
@@ -621,6 +627,33 @@ function initializeGlobe() {
       .pointAltitude(0.015)
       .pointRadius(0.38)
       .pointsMerge(false)
+      .htmlElementsData(markerData)
+      .htmlLat("lat")
+      .htmlLng("lng")
+      .htmlAltitude(0.015)
+      .htmlElement(point => {
+        const marker = document.createElement("div");
+        marker.className = "globe-flag";
+        const link = document.createElement("a");
+        link.href = point.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = point.name;
+        link.setAttribute("aria-label", "Visit " + point.name + " community");
+        const flag = document.createElement("img");
+        flag.src = "https://flagcdn.com/w40/" + point.code.toLowerCase() + ".png";
+        flag.alt = point.name;
+        flag.draggable = false;
+        flag.addEventListener("error", () => {
+          const fallback = document.createElement("span");
+          fallback.textContent = point.code;
+          fallback.style.cssText = "font: bold 10px Arial;color:white;background:#102c55;padding:2px";
+          flag.replaceWith(fallback);
+        }, {once:true});
+        link.append(flag);
+        marker.append(link);
+        return marker;
+      })
       .pointLabel(point => `
         <div style="color:#10213b;background:#fff4d1;padding:9px 12px;border-radius:8px;font-family:Arial,sans-serif">
           <strong>${point.name}</strong><br>
