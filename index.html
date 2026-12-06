@@ -215,7 +215,7 @@ footer strong{color:var(--gold)}
   <p class="intro">A global community connecting people through kindness, generosity and care for our planet.</p>
 </header>
 
-<main>
+<main id="sl-page-main">
 
   <section class="planet-wrap" aria-label="Interactive Earth">
     <div id="globe-container"></div>
@@ -225,6 +225,7 @@ footer strong{color:var(--gold)}
     Drag to rotate the Earth · Scroll to zoom · Tap a flag or golden marker to visit a country community
   </p>
 
+  <a class="sl-scroll-next" href="#countries" aria-label="Scroll down to country search"><span aria-hidden="true">⌄</span> Explore countries &amp; search</a>
   <section id="countries">
 
     <h2 class="section-title">Explore Our Countries</h2>
@@ -761,5 +762,16 @@ if(document.readyState === "loading"){
 
 </script>
 
-</body>
+<style id="sl-scroll-guide">
+#sl-page-scroll{position:fixed;right:max(2px,env(safe-area-inset-right));top:15%;height:70%;width:24px;z-index:1000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;display:flex;align-items:center;justify-content:center}
+#sl-page-scroll[hidden]{display:none!important}
+#sl-page-scroll::before{content:"";position:absolute;inset:0 10px;background:#ffd76a20;border-radius:9px}
+#sl-page-thumb{position:absolute;left:8px;right:8px;border-radius:9px;background:#d7b65f;opacity:.8;box-shadow:0 0 5px #ffd76a33;pointer-events:none}
+#sl-page-scroll:focus-visible{outline:1px solid #ffd76a;border-radius:8px}
+.sl-scroll-next{display:flex;flex-direction:column;align-items:center;gap:3px;width:max-content;max-width:100%;margin:0 auto 18px;padding:6px 16px;color:#ffd76a;text-decoration:none;font-size:12px;letter-spacing:.04em}
+.sl-scroll-next span{font-size:24px;line-height:1}
+@media(pointer:coarse){main{width:min(1100px,calc(100% - 38px))}#globe-container{max-width:100%}.planet-wrap{padding-bottom:10px}.globe-hint{margin-bottom:8px}}
+</style>
+<div id="sl-page-scroll" role="scrollbar" aria-label="Scroll page" aria-orientation="vertical" aria-controls="sl-page-main" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="sl-page-thumb"></span></div>
+<script>(()=>{const rail=document.getElementById('sl-page-scroll'),thumb=document.getElementById('sl-page-thumb');const doc=()=>document.scrollingElement||document.documentElement;let dragging=null,queued=false;function metrics(){const d=doc(),h=rail.clientHeight,max=Math.max(0,d.scrollHeight-d.clientHeight),len=Math.min(h,Math.max(38,h*d.clientHeight/Math.max(1,d.scrollHeight)));return {d,h,max,len,travel:Math.max(0,h-len)}}function update(){queued=false;const m=metrics();rail.hidden=m.max===0;if(rail.hidden)return;const n=Math.max(0,Math.min(1,m.d.scrollTop/m.max));thumb.style.height=m.len+'px';thumb.style.top=n*m.travel+'px';rail.setAttribute('aria-valuenow',String(Math.round(n*100)))}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}function move(y,offset){const m=metrics();if(!m.travel)return;const p=Math.max(0,Math.min(1,(y-rail.getBoundingClientRect().top-offset)/m.travel));window.scrollTo({top:p*m.max,behavior:'instant'});schedule()}rail.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const r=thumb.getBoundingClientRect();dragging={id:e.pointerId,offset:e.clientY>=r.top&&e.clientY<=r.bottom?e.clientY-r.top:r.height/2};rail.setPointerCapture(e.pointerId);move(e.clientY,dragging.offset)});rail.addEventListener('pointermove',e=>{if(dragging?.id===e.pointerId)move(e.clientY,dragging.offset)});for(const k of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(k,()=>{dragging=null});rail.addEventListener('keydown',e=>{const m=metrics(),steps={ArrowDown:80,ArrowUp:-80,PageDown:m.d.clientHeight,PageUp:-m.d.clientHeight,Home:-m.max,End:m.max};if(Object.hasOwn(steps,e.key)){e.preventDefault();window.scrollBy({top:steps[e.key],behavior:'instant'})}});window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',schedule);if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.body);update()})();</script></body>
 <script defer src="https://oleksandryurevych.github.io/sunlight-points/menu-sound.js?v=1"></script></html>
