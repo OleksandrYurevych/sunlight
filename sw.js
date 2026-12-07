@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sunlight-v1';
+const CACHE_NAME = 'sunlight-v2';
 const HOME_URL = new URL('./', self.location.href).href;
 
 self.addEventListener('install', event => {
