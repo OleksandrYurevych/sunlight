@@ -24,3 +24,12 @@ body .country-card,body .info-card{background:linear-gradient(145deg,rgba(22,52,
 body .country-card:hover,body .info-card:hover{border-color:#ffd76a;background:rgba(25,59,100,.93)}
 @media(max-width:500px){body .planet-wrap{padding:4px 0 10px;gap:8px}body #globe-container{width:100%;min-height:0;height:auto}header{padding-bottom:8px}.sl-world-tools{width:100%;gap:5px;padding:7px 6px;border-radius:14px}.sl-world-tools label{font-size:11px}.sl-world-tools select{font-size:13px;padding:6px;max-width:135px;min-height:40px}.sl-world-zoom{gap:5px}.sl-world-tools button{width:40px;min-width:40px;min-height:40px}.globe-hint{margin:0 0 14px}}
 @media(prefers-reduced-motion:reduce){#sl-world-space .sl-space-scene{transition:none}}
+
+.sl-earth-flat-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 0 14px #65cfff55)}
+.sl-earth-flat-canvas:active{cursor:grabbing}
+.sl-earth-flat-markers{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sl-earth-flat-flag{position:absolute;display:block;pointer-events:auto;width:22px;line-height:0;transform:translate(3px,-105%);filter:drop-shadow(0 1px 2px #000);border-radius:2px;background:#142c46;color:#ffe5a2;font:700 10px/1.2 system-ui;text-align:center}
+.sl-earth-flat-flag[hidden]{display:none!important}
+.sl-earth-flat-flag img{display:block;width:100%;height:auto;max-height:18px;object-fit:contain;outline:1px solid #ffffff80;border-radius:2px;background:transparent}
+.sl-earth-flat-flag:hover,.sl-earth-flat-flag:focus-visible{z-index:200!important;transform:translate(3px,-105%) scale(1.16)}
+@media(max-width:500px){.sl-earth-flat-flag{width:16px}}
