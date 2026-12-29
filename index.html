@@ -224,9 +224,9 @@ header h1 [data-sl-weather-title]{justify-content:center;gap:5px}#globe-containe
 
 <link rel="stylesheet" href="./sl-mobile-ui-v1.css" media="(max-width: 760px)">
 <script defer src="https://oleksandryurevych.github.io/sunlight-points/sun-presence.js?v=20261228-solar-atmosphere-v2"></script>
-<style id="sl-project-home-style">.sl-project-home{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-height:44px;padding:8px 14px;margin:3px 0;color:#ffe5a3!important;border:1px solid #d4ad54!important;border-radius:999px;background:linear-gradient(145deg,#3f2e1b,#201b21)!important;text-decoration:none!important;white-space:normal;font:700 13px/1.25 system-ui,sans-serif;text-shadow:none!important;vertical-align:middle;touch-action:manipulation}.sl-project-home span{font-size:20px;line-height:1}.sl-project-home:hover,.sl-project-home:focus-visible{background:#624926!important;outline:2px solid #ffdf94;outline-offset:3px}.sl-project-home-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:5px auto 14px;max-width:100%;min-width:0}.sl-project-home-row .sl-project-home{flex:0 1 auto}@media(max-width:480px){.sl-project-home{font-size:12px;padding:7px 12px;min-height:44px}.sl-project-home-row{margin:3px auto 9px}}</style></head>
+<style id="sl-project-home-style">.sl-project-home{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-height:44px;padding:8px 14px;margin:3px 0;color:#ffe5a3!important;border:1px solid #d4ad54!important;border-radius:999px;background:linear-gradient(145deg,#3f2e1b,#201b21)!important;text-decoration:none!important;white-space:normal;font:700 13px/1.25 system-ui,sans-serif;text-shadow:none!important;vertical-align:middle;touch-action:manipulation}.sl-project-home span{font-size:20px;line-height:1}.sl-project-home:hover,.sl-project-home:focus-visible{background:#624926!important;outline:2px solid #ffdf94;outline-offset:3px}.sl-project-home-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:5px auto 14px;max-width:100%;min-width:0}.sl-project-home-row .sl-project-home{flex:0 1 auto}@media(max-width:480px){.sl-project-home{font-size:12px;padding:7px 12px;min-height:44px}.sl-project-home-row{margin:3px auto 9px}}</style><link rel="stylesheet" href="./world-space.css?v=20261229-1"></head>
 
-<body>
+<body><div id="sl-world-space" aria-hidden="true"></div>
 
 <header>
 <div class="sl-project-home-row"><a class="sl-project-home" href="https://oleksandryurevych.github.io/light-of-the-sun/" title="Home · Light of the Sun" aria-label="Home · Light of the Sun"><span aria-hidden="true">⌂</span> Light of the Sun</a></div>
@@ -239,7 +239,11 @@ header h1 [data-sl-weather-title]{justify-content:center;gap:5px}#globe-containe
 <main id="sl-page-main">
 
   <section class="planet-wrap" aria-label="Interactive Earth">
-    <div id="globe-container"></div>
+    <div class="sl-world-tools" aria-label="Earth view and space background">
+<label for="sl-earth-style">🌍 Earth <select id="sl-earth-style"><option value="marble">Blue Marble</option><option value="day">Daylight</option><option value="night">Night lights</option><option value="gold">Golden atlas</option></select></label>
+<label for="sl-space-style">✦ Space <select id="sl-space-style"><option value="auto">Auto</option></select></label>
+<div class="sl-world-zoom" aria-label="Globe zoom"><button id="sl-earth-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button><button id="sl-earth-reset" type="button" title="Reset view" aria-label="Reset view">↺</button><button id="sl-earth-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button></div>
+</div><p class="sl-world-mode-status" id="sl-earth-status" role="status"></p><div id="globe-container"></div>
   </section>
 
   <p class="globe-hint">
@@ -372,7 +376,7 @@ header h1 [data-sl-weather-title]{justify-content:center;gap:5px}#globe-containe
   <strong>LIGHT OF THE SUN</strong><br>
   Together, we can make the world a kinder place.<br>
   <span id="footerYear"></span> · A growing global community
-<a id="sl-official-telegram" href="https://t.me/lightofthesunofficial" target="_blank" rel="noopener noreferrer" aria-label="Official Light of the Sun Telegram community" title="Official Telegram" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:6px 8px;padding:4px 9px;border:1px solid #229ed9;border-radius:16px;background:#147ba8;color:#fff;font:500 12px/1.4 system-ui,sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.4 2.7 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2l-9 8.2-.4 4.9c.6 0 .9-.3 1.2-.6l2.3-2.2 4.9 3.6c.9.5 1.5.3 1.7-.8l3.2-15.1c.3-1.3-.5-1.8-1.4-1.5z"/></svg><span>Telegram</span></a></footer>
+<a id="sl-official-telegram" href="https://t.me/lightofthesunofficial" target="_blank" rel="noopener noreferrer" aria-label="Official Light of the Sun Telegram community" title="Official Telegram" style="display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:6px 8px;padding:4px 9px;border:1px solid #229ed9;border-radius:16px;background:#147ba8;color:#fff;font:500 12px/1.4 system-ui,sans-serif;text-decoration:none;vertical-align:middle;white-space:nowrap"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.4 2.7 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2l-9 8.2-.4 4.9c.6 0 .9-.3 1.2-.6l2.3-2.2 4.9 3.6c.9.5 1.5.3 1.7-.8l3.2-15.1c.3-1.3-.5-1.8-1.4-1.5z"/></svg><span>Telegram</span></a><span class="sl-world-credit" id="sl-world-space-credit"></span><span class="sl-world-credit">Earth surface textures: <a href="https://github.com/vasturiano/three-globe/tree/master/example/img" target="_blank" rel="noopener noreferrer">Three-Globe example imagery</a> · Golden atlas is an artistic tint.</span></footer>
 
 <script>
 
@@ -698,7 +702,7 @@ function initializeGlobe() {
       Number.isFinite(country.lng)
     );
 
-    const globe = new Globe(container)
+    const globe = new Globe(container,{rendererConfig:{antialias:true,alpha:true}})
       .backgroundColor("rgba(0,0,0,0)")
       .globeImageUrl(
         "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
@@ -760,9 +764,20 @@ function initializeGlobe() {
         container.style.cursor = point ? "pointer" : "grab";
       });
 
+    function clearGlobeBackground(){
+      globe.scene().background=null;
+      globe.renderer().setClearColor(0x000000,0);
+      globe.renderer().setClearAlpha(0);
+    }
     function resizeGlobe() {
       globe.width(container.clientWidth);
       globe.height(container.clientHeight);
+      clearGlobeBackground();
+      const cam=globe.camera(),r=globe.getGlobeRadius();
+      const vertical=(cam.fov||50)*Math.PI/360;
+      const horizontal=Math.atan(Math.tan(vertical)*Math.max(.2,cam.aspect||1));
+      globe.controls().minDistance=r*1.055/Math.sin(Math.min(vertical,horizontal));
+      globe.controls().maxDistance=r*7;
     }
 
     resizeGlobe();
@@ -775,9 +790,46 @@ function initializeGlobe() {
 
     const controls = globe.controls();
 
-    controls.autoRotate = true;
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    controls.autoRotate = !reduce;
     controls.autoRotateSpeed = 0.45;
     controls.enableZoom = true;
+    controls.enablePan = false;
+    clearGlobeBackground();
+    const styles={
+      marble:{file:'earth-blue-marble.jpg',color:'#ffffff',atmosphere:'#65cfff'},
+      day:{file:'earth-day.jpg',color:'#ffffff',atmosphere:'#8ed9ff'},
+      night:{file:'earth-night.jpg',color:'#ffffff',atmosphere:'#6384ff'},
+      gold:{file:'earth-day.jpg',color:'#e5b66b',atmosphere:'#ffbd56'}
+    };
+    const styleSelect=document.getElementById('sl-earth-style'),modeStatus=document.getElementById('sl-earth-status'),assets='https://cdn.jsdelivr.net/npm/three-globe/example/img/';
+    let selected='marble',styleSeq=0;
+    function styleImageUrl(mode){return mode==='marble'?'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg':assets+styles[mode].file;}
+    function selectStyle(mode){
+      if(!styles[mode])mode='marble';
+      const style=styles[mode],seq=++styleSeq,url=styleImageUrl(mode),image=new Image();
+      styleSelect.value=mode;modeStatus.textContent='';
+      function apply(){
+        if(seq!==styleSeq)return;
+        globe.globeImageUrl(url);
+        globe.globeMaterial().color.set(style.color);
+        globe.atmosphereColor(style.atmosphere);
+        clearGlobeBackground();selected=mode;styleSelect.value=mode;
+        try{localStorage.setItem('sl-earth-style-v1',mode)}catch{}
+      }
+      image.onload=apply;
+      image.onerror=()=>{if(seq===styleSeq){styleSelect.value=selected;modeStatus.textContent='This Earth texture could not load. Try another style.';}};
+      if(mode==='marble'&&selected==='marble'){apply();return;}
+      image.src=url;
+    }
+    let initial='marble';try{initial=localStorage.getItem('sl-earth-style-v1')||'marble'}catch{}
+    const requested=new URL(location.href).searchParams.get('earth');if(styles[requested])initial=requested;
+    styleSelect.addEventListener('change',()=>selectStyle(styleSelect.value));selectStyle(initial);
+    const minAltitude=()=>controls.minDistance/globe.getGlobeRadius()-1;
+    const zoom=delta=>{const view=globe.pointOfView();const a=Math.max(minAltitude(),Math.min(6,(view.altitude+1)*delta-1));globe.pointOfView({...view,altitude:a},reduce?0:260);};
+    document.getElementById('sl-earth-zoom-in').onclick=()=>zoom(.85);
+    document.getElementById('sl-earth-zoom-out').onclick=()=>zoom(1.18);
+    document.getElementById('sl-earth-reset').onclick=()=>globe.pointOfView({lat:20,lng:10,altitude:2.3},reduce?0:380);
 
     // Short tactile ticks only during deliberate touch movement on the globe.
     if (typeof navigator.vibrate === "function") {
@@ -816,10 +868,11 @@ function initializeGlobe() {
     });
 
     container.addEventListener("mouseleave",() => {
-      controls.autoRotate = true;
+      controls.autoRotate = !reduce;
     });
 
     window.addEventListener("resize",resizeGlobe);
+    if(window.ResizeObserver)new ResizeObserver(resizeGlobe).observe(container);
 
   } catch(error) {
     console.error("Light of the Sun globe:",error);
@@ -851,5 +904,5 @@ if(document.readyState === "loading"){
 </style>
 <div id="sl-page-scroll" role="scrollbar" aria-label="Scroll page" aria-orientation="vertical" aria-controls="sl-page-main" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="sl-page-thumb"></span></div>
 <script>(()=>{const rail=document.getElementById('sl-page-scroll'),thumb=document.getElementById('sl-page-thumb');const doc=()=>document.scrollingElement||document.documentElement;let dragging=null,queued=false;function metrics(){const d=doc(),h=rail.clientHeight,max=Math.max(0,d.scrollHeight-d.clientHeight),len=Math.min(h,Math.max(38,h*d.clientHeight/Math.max(1,d.scrollHeight)));return {d,h,max,len,travel:Math.max(0,h-len)}}function update(){queued=false;const m=metrics();rail.hidden=m.max===0;if(rail.hidden)return;const n=Math.max(0,Math.min(1,m.d.scrollTop/m.max));thumb.style.height=m.len+'px';thumb.style.top=n*m.travel+'px';rail.setAttribute('aria-valuenow',String(Math.round(n*100)))}function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}function move(y,offset){const m=metrics();if(!m.travel)return;const p=Math.max(0,Math.min(1,(y-rail.getBoundingClientRect().top-offset)/m.travel));window.scrollTo({top:p*m.max,behavior:'instant'});schedule()}rail.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const r=thumb.getBoundingClientRect();dragging={id:e.pointerId,offset:e.clientY>=r.top&&e.clientY<=r.bottom?e.clientY-r.top:r.height/2};rail.setPointerCapture(e.pointerId);move(e.clientY,dragging.offset)});rail.addEventListener('pointermove',e=>{if(dragging?.id===e.pointerId)move(e.clientY,dragging.offset)});for(const k of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(k,()=>{dragging=null});rail.addEventListener('keydown',e=>{const m=metrics(),steps={ArrowDown:80,ArrowUp:-80,PageDown:m.d.clientHeight,PageUp:-m.d.clientHeight,Home:-m.max,End:m.max};if(Object.hasOwn(steps,e.key)){e.preventDefault();window.scrollBy({top:steps[e.key],behavior:'instant'})}});window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',schedule);if(window.ResizeObserver)new ResizeObserver(schedule).observe(document.body);update()})();</script>
-</body>
+<script defer src="./world-space.js?v=20261229-1"></script></body>
 <script defer src="https://oleksandryurevych.github.io/sunlight-points/menu-sound.js?v=20261212-hover"></script></html>
