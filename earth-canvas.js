@@ -42,7 +42,7 @@ for(const e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEven
 canvas.addEventListener('wheel',e=>{e.preventDefault();deltaZoom(e.deltaY>0?.93:1.07)},{passive:false});
 container.addEventListener('mouseenter',()=>holdUntil=Infinity);container.addEventListener('mouseleave',()=>holdUntil=Date.now()+1200);
 styleSelect.onchange=()=>loadTexture(styleSelect.value);
-document.getElementById('sl-earth-zoom-in').onclick=()=>deltaZoom(1.14);document.getElementById('sl-earth-zoom-out').onclick=()=>deltaZoom(.87);document.getElementById('sl-earth-reset').onclick=()=>{focusCountry('');delete container.dataset.countryFocus;lat=20;lng=10;holdUntil=Date.now()+1200;setZoom(.73)};
+document.getElementById('sl-earth-zoom-in').onclick=()=>deltaZoom(1.14);document.getElementById('sl-earth-zoom-out').onclick=()=>deltaZoom(.87);document.getElementById('sl-earth-reset').onclick=()=>{delete container.dataset.countryFocus;container.dispatchEvent(new CustomEvent('sl-country-focus',{detail:{code:''}}));lat=20;lng=10;holdUntil=Date.now()+1200;setZoom(.73)};
 let initial='marble';try{initial=localStorage.getItem('sl-earth-style-v1')||'marble'}catch{};const requested=new URL(location.href).searchParams.get('earth');if(styles[requested])initial=requested;
 if(window.ResizeObserver)new ResizeObserver(resize).observe(container);else window.addEventListener('resize',resize);resize();loadTexture(initial);if(container.dataset.countryFocus)focusCountry(container.dataset.countryFocus);
 if(!reduce)setInterval(()=>{if(!document.hidden&&!searchHold&&pointer.size===0&&Date.now()>holdUntil){lng=(lng+.20)%360;dirty=true;draw()}},66);
