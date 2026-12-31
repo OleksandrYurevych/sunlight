@@ -28,8 +28,8 @@ function draw(){
  for(const m of markerList){const depth=m.x*cp*cl+m.y*sp+m.z*cp*sl,xx=-m.x*sl+m.z*cl,yy=-m.x*sp*cl+m.y*cp-m.z*sp*sl;
  m.a.hidden=depth<=.14;if(depth>.14){m.a.style.left=(50+xx*zoom*50)+'%';m.a.style.top=(50-yy*zoom*50)+'%';m.a.style.zIndex=String(Math.round(depth*100));}}
 }
-function focusCountry(code){const target=countries.find(c=>c.code===code&&Number.isFinite(c.lat)&&Number.isFinite(c.lng));for(const m of markerList)m.a.classList.toggle('sl-country-map-highlight',!!target&&m.code===target.code);searchHold=!!target;if(!target)return;lat=target.lat;lng=target.lng;dirty=true;draw()}
-container.addEventListener('sl-country-focus',e=>focusCountry(e.detail?.code||''));
+function focusCountry(code,region){const country=countries.find(c=>c.code===code&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)),target=country||((region&&Number.isFinite(region.lat)&&Number.isFinite(region.lng))?region:null);for(const m of markerList)m.a.classList.toggle('sl-country-map-highlight',!!country&&m.code===country.code);searchHold=!!target;if(!target)return;lat=target.lat;lng=target.lng;if(!country)zoom=.73;dirty=true;draw()}
+container.addEventListener('sl-country-focus',e=>focusCountry(e.detail?.code||'',e.detail?.region));
 function setZoom(v){zoom=Math.max(.35,Math.min(.94,v));dirty=true;draw()}
 function deltaZoom(k){holdUntil=Date.now()+1200;setZoom(zoom*k)}
 function end(e){pointer.delete(e.pointerId);pinch=0;holdUntil=Date.now()+1200}
@@ -42,9 +42,9 @@ for(const e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEven
 canvas.addEventListener('wheel',e=>{e.preventDefault();deltaZoom(e.deltaY>0?.93:1.07)},{passive:false});
 container.addEventListener('mouseenter',()=>holdUntil=Infinity);container.addEventListener('mouseleave',()=>holdUntil=Date.now()+1200);
 styleSelect.onchange=()=>loadTexture(styleSelect.value);
-document.getElementById('sl-earth-zoom-in').onclick=()=>deltaZoom(1.14);document.getElementById('sl-earth-zoom-out').onclick=()=>deltaZoom(.87);document.getElementById('sl-earth-reset').onclick=()=>{delete container.dataset.countryFocus;container.dispatchEvent(new CustomEvent('sl-country-focus',{detail:{code:''}}));lat=20;lng=10;holdUntil=Date.now()+1200;setZoom(.73)};
+document.getElementById('sl-earth-zoom-in').onclick=()=>deltaZoom(1.14);document.getElementById('sl-earth-zoom-out').onclick=()=>deltaZoom(.87);document.getElementById('sl-earth-reset').onclick=()=>{delete container.dataset.countryFocus;delete container.dataset.regionFocus;container.dispatchEvent(new CustomEvent('sl-country-focus',{detail:{code:''}}));lat=20;lng=10;holdUntil=Date.now()+1200;setZoom(.73)};
 let initial='marble';try{initial=localStorage.getItem('sl-earth-style-v1')||'marble'}catch{};const requested=new URL(location.href).searchParams.get('earth');if(styles[requested])initial=requested;
-if(window.ResizeObserver)new ResizeObserver(resize).observe(container);else window.addEventListener('resize',resize);resize();loadTexture(initial);if(container.dataset.countryFocus)focusCountry(container.dataset.countryFocus);
+if(window.ResizeObserver)new ResizeObserver(resize).observe(container);else window.addEventListener('resize',resize);resize();loadTexture(initial);if(container.dataset.countryFocus||container.dataset.regionFocus)focusCountry(container.dataset.countryFocus,window.SLCountryVoice?.regionById(container.dataset.regionFocus));
 if(!reduce)setInterval(()=>{if(!document.hidden&&!searchHold&&pointer.size===0&&Date.now()>holdUntil){lng=(lng+.20)%360;dirty=true;draw()}},66);
 return true;
 };
