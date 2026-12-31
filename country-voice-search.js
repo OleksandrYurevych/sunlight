@@ -48,16 +48,21 @@ const more={
  CH:'Switzerland|Швейцарию|Швейцарію|Швейцария|Швейцарія',
  GR:'Грецию|Грецію|Греция|Греція'
 };
+const adjectives={"UA":"украинскую|украинское|украинская|украинский|українську|українське|українська|український|Ukrainian","MD":"молдавскую|молдавское|молдавская|молдавский|молдовскую|молдовское|молдовська|молдовську|молдовське|Moldovan","RO":"румынскую|румынское|румынская|румынский|румунську|румунське|румунська|Romanian","DE":"немецкую|немецкое|немецкая|немецкий|німецьку|німецьке|німецька|German","PL":"польскую|польское|польская|польский|польську|польське|польська|Polish","FR":"французскую|французское|французская|французский|французьку|французьке|французька|French","IT":"итальянскую|итальянское|итальянская|итальянский|італійську|італійське|італійська|Italian","ES":"испанскую|испанское|испанская|испанский|іспанську|іспанське|іспанська|Spanish","PT":"португальскую|португальское|португальская|португальский|португальську|португальське|Portuguese","GE":"грузинскую|грузинское|грузинская|грузинский|грузинську|грузинське|грузинська|Georgian","AM":"армянскую|армянское|армянская|армянский|вірменську|вірменське|вірменська|Armenian","US":"американскую|американское|американская|американский|американську|американське|American","GB":"британскую|британское|британская|британский|английскую|английское|британську|британське|British","CA":"канадскую|канадское|канадская|канадский|канадську|канадське|Canadian","TR":"турецкую|турецкое|турецкая|турецкий|турецьку|турецьке|Turkish","GR":"греческую|греческое|греческая|греческий|грецьку|грецьке|Greek","CZ":"чешскую|чешское|чешская|чешский|чеську|чеське|Czech","SK":"словацкую|словацкое|словацкая|словацкий|словацьку|словацьке|Slovak","BG":"болгарскую|болгарское|болгарская|болгарский|болгарську|болгарське|Bulgarian","HU":"венгерскую|венгерское|венгерская|венгерский|угорську|угорське|Hungarian","RU":"российскую|российское|российская|российский|русскую|русское|російську|російське|Russian","BY":"белорусскую|белорусское|белорусская|белорусский|білоруську|білоруське|Belarusian","KZ":"казахстанскую|казахстанское|казахскую|казахское|казахстанську|казахстанське|Kazakh","IL":"израильскую|израильское|израильская|ізраїльську|ізраїльське|Israeli","CN":"китайскую|китайское|китайская|китайский|китайську|китайське|Chinese","JP":"японскую|японское|японская|японский|японську|японське|Japanese","IN":"индийскую|индийское|индийская|индийский|індійську|індійське|Indian","AU":"австралийскую|австралийское|австралийская|австралійську|австралійське|Australian","BR":"бразильскую|бразильское|бразильская|бразильську|бразильське|Brazilian","EG":"египетскую|египетское|египетская|єгипетську|єгипетське|Egyptian"};
 const prefixes={en:['please find','find the country','find a country','find country','search for','look for','find','show me','show','open'],ru:['пожалуйста найди страну','найди страну','найти страну','покажи страну','найди','найти','покажи','открой','страна'],uk:['знайди країну','знайти країну','покажи країну','знайди','знайти','покажи','відкрий','країна'],pl:['znajdź kraj','pokaż kraj','znajdź','pokaż'],ro:['găsește țara','caută țara','caută','arată'],de:['finde das land','suche nach','suche','zeige'],fr:['cherche le pays','recherche','trouve','montre'],es:['busca el país','buscar','busca','muestra'],it:['cerca il paese','cerca','mostra'],pt:['procura o país','procura','buscar','mostra'],tr:['ülkeyi bul','ülke ara','bul'],ar:['ابحث عن دولة','ابحث عن بلد','ابحث عن'],hi:['देश खोजें','खोजें'],id:['cari negara','cari'],sw:['tafuta nchi','tafuta']};
-function queryText(q,l){let s=normalized(q);for(const p of (prefixes[lang(l)]||[]).map(normalized).sort((a,b)=>b.length-a.length)){if(s.startsWith(p+' ')){s=s.slice(p.length).trim();break}}return s.replace(/\s+(please|пожалуйста|будь ласка)$/u,'').trim()}
-function searchCountries(countries,q,l){
- const t=queryText(q,l);if(!t)return [...countries];
+function queryText(q,l){let s=normalized(q);for(const p of (prefixes[lang(l)]||[]).map(normalized).sort((a,b)=>b.length-a.length)){if(s.startsWith(p+' ')){s=s.slice(p.length).trim();break}}s=s.replace(/\s+(please|пожалуйста|будь ласка)$/u,'').trim();const stripped=s.replace(/\s+(?:facebook\s+)?(?:group|community|группу|группа|сообщество|групу|спільноту|спільнота|групи)$/u,'').trim();return stripped!==s?stripped.replace(/^the\s+/u,''):s}
+function countryNames(c,l){return [c.name,regionName(c,l),c.aliases,...(more[c.code]||'').split('|'),...(adjectives[c.code]||'').split('|')].filter(Boolean).map(normalized)}
+function exactCountries(countries,q,l){
+ const t=queryText(q,l);if(!t)return [];
  const ct=compact(t),raw=String(q??'').normalize('NFKC').trim(),code=/^[A-Za-z]{2}$/.test(raw)?countries.find(c=>c.code.toLowerCase()===t):null;
  if(code)return [code];
- const allNames=c=>[c.name,regionName(c,l),c.aliases,...(more[c.code]||'').split('|')].filter(Boolean).map(normalized);
- const exact=countries.filter(c=>allNames(c).some(x=>x===t||compact(x)===ct));
+ return countries.filter(c=>countryNames(c,l).some(x=>x===t||compact(x)===ct));
+}
+function searchCountries(countries,q,l){
+ const t=queryText(q,l);if(!t)return [...countries];
+ const ct=compact(t),exact=exactCountries(countries,q,l);
  if(exact.length)return exact;
- return countries.filter(c=>allNames(c).some(x=>x.includes(t)||(ct.length>=3&&compact(x).includes(ct))));
+ return countries.filter(c=>countryNames(c,l).some(x=>x.includes(t)||(ct.length>=3&&compact(x).includes(ct))));
 }
 function mount({search,onChange}){
  if(!search?.parentElement)return null;
@@ -70,9 +75,20 @@ function mount({search,onChange}){
  .sl-country-voice-row #countrySearch{min-width:0;width:100%;max-width:100%;height:auto;min-height:48px}
  .sl-country-voice-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;max-width:min(128px,39vw);min-height:44px;border:1px solid #d9ba72;border-radius:12px;background:linear-gradient(145deg,#614216,#221e24);color:#ffe6a4;padding:8px 10px;font:700 13px/1.2 system-ui;white-space:normal;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}
  .sl-country-voice-btn svg{width:19px;height:19px;flex:0 0 19px}.sl-country-voice-btn[aria-pressed=true]{background:#8d362a;color:#fff7e4;border-color:#ffb17f}.sl-country-voice-btn:disabled{opacity:.56;cursor:default}
- .sl-country-voice-tools{display:flex;align-items:center;justify-content:center;gap:6px 9px;flex-wrap:wrap;margin:8px 0 4px;min-width:0}
- .sl-country-voice-tools label{font:600 12px/1.3 system-ui;color:#ffeab9;max-width:100%;overflow-wrap:anywhere}
+ .sl-country-voice-tools{position:relative;display:flex;align-items:center;justify-content:center;gap:6px 9px;flex-wrap:wrap;margin:8px 0 4px;min-width:0}
+ .sl-country-voice-tools label,.sl-country-voice-tools .sl-country-lang-label{font:600 12px/1.3 system-ui;color:#ffeab9;max-width:100%;overflow-wrap:anywhere}
  .sl-country-voice-tools select{min-width:0;max-width:100%;min-height:39px;background:#0b1c37;color:#ffe6a4;border:1px solid #8e7850;border-radius:9px;padding:6px 10px;font:600 13px/1.3 system-ui}
+ .sl-country-voice-tools select[hidden]{display:none!important}
+ .sl-country-lang-picker{max-width:100%;min-width:0}
+ .sl-country-lang-picker summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0;min-height:40px;border:1px solid #d5b46b;border-radius:10px;padding:6px 10px;background:#101c32;color:#ffe5a2;font:650 13px/1.3 system-ui;cursor:pointer;touch-action:manipulation;white-space:normal}
+ .sl-country-lang-picker summary::-webkit-details-marker{display:none}.sl-country-lang-picker summary:focus-visible,.sl-country-lang-row:focus-visible{outline:2px solid #ffe6a4;outline-offset:2px}
+ .sl-country-lang-display{min-width:0;overflow-wrap:anywhere}.sl-country-lang-chevron{flex:none;font-size:12px}
+ .sl-country-lang-flag{display:inline-grid;place-items:center;width:24px;height:17px;flex:0 0 24px;color:#ffe5a2;font:700 10px/1 system-ui;background:#23364a;border-radius:2px;overflow:hidden}
+ .sl-country-lang-flag img{display:block;width:100%;height:100%;object-fit:contain}
+ .sl-country-lang-list{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 5px);z-index:60;width:min(250px,100%);max-height:min(46vh,330px);overflow-y:auto;overscroll-behavior:contain;padding:5px;background:#152338;color:#ffe5a2;border:1px solid #d5b46b;border-radius:10px;box-shadow:0 8px 28px #000a;box-sizing:border-box}
+ .sl-country-lang-picker:not([open]) .sl-country-lang-list{display:none}
+ .sl-country-lang-row{display:flex;align-items:center;gap:9px;min-height:42px;width:100%;max-width:100%;border:0;background:transparent;color:#fff1c7;padding:7px 8px;border-radius:6px;text-align:start;font:600 13px/1.3 system-ui;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+ .sl-country-lang-row:hover,.sl-country-lang-row[aria-pressed=true]{background:#574322;color:#ffe5a2}.sl-country-lang-row[aria-pressed=true]::after{content:"✓";margin-inline-start:auto;color:#ffe5a2}
  .sl-country-voice-note,.sl-country-voice-status{font:400 11px/1.4 system-ui;color:#d3ddeb;text-shadow:0 2px 4px #000;margin:4px 0;text-align:center;overflow-wrap:anywhere}
  .sl-country-voice-status:empty{display:none}.sl-country-voice-btn:focus-visible,.sl-country-voice-tools select:focus-visible{outline:2px solid #ffe6a4;outline-offset:2px}
  @media(max-width:390px){.sl-country-voice-row{gap:5px}.sl-country-voice-btn{font-size:12px;padding:7px 8px}.sl-country-voice-btn svg{width:17px;height:17px;flex-basis:17px}}
@@ -80,13 +96,18 @@ function mount({search,onChange}){
  const row=make('div','sl-country-voice-row'),btn=make('button','sl-country-voice-btn'),text=make('span');
  btn.type='button';btn.id='sl-country-voice-mic';btn.setAttribute('aria-pressed','false');
  const svg=d.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');svg.setAttribute('stroke-linecap','round');svg.setAttribute('aria-hidden','true');const path=d.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6');svg.append(path);btn.append(svg,text);search.before(row);row.append(search,btn);
- const tools=make('div','sl-country-voice-tools'),label=make('label'),select=make('select');select.id='sl-country-search-language';label.htmlFor=select.id;
- for(const [k,[name,flag]] of Object.entries(languages)){const option=make('option');option.value=k;option.lang=k;const emblem=k==='ru'?'RU':String.fromCodePoint(...Array.from(flag.toUpperCase(),c=>127397+c.charCodeAt(0)));option.textContent=emblem+' '+name;select.append(option)}
- tools.append(label,select);row.after(tools);
+ const tools=make('div','sl-country-voice-tools'),label=make('span','sl-country-lang-label'),select=make('select');select.id='sl-country-search-language';select.hidden=true;label.id='sl-country-lang-label';
+ const picker=make('details','sl-country-lang-picker'),summary=make('summary'),selectedFlag=make('span'),selectedName=make('span','sl-country-lang-display'),chevron=make('span','sl-country-lang-chevron'),list=make('div','sl-country-lang-list'),languageButtons=new Map();summary.id='sl-country-search-language-button';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');list.id='sl-country-language-options';list.setAttribute('role','group');list.setAttribute('aria-labelledby',label.id);summary.append(selectedFlag,selectedName,chevron);picker.append(summary,list);
+ function flagIcon(k){const code=languages[k][1],box=make('span','sl-country-lang-flag'),img=make('img');img.alt='';img.width=24;img.height=17;img.loading='lazy';img.decoding='async';img.src='https://flagcdn.com/w40/'+code+'.png';img.addEventListener('error',()=>{box.textContent=code.toUpperCase()},{once:true});box.setAttribute('aria-hidden','true');box.append(img);return box}
+ for(const [k,[name]] of Object.entries(languages)){const option=make('option');option.value=k;option.lang=k;option.textContent=name;select.append(option);const choice=make('button','sl-country-lang-row');choice.type='button';choice.lang=k;choice.dataset.language=k;choice.setAttribute('aria-pressed','false');const caption=make('span');caption.textContent=name;choice.append(flagIcon(k),caption);choice.addEventListener('click',()=>{select.value=k;select.dispatchEvent(new Event('change',{bubbles:true}));picker.open=false;summary.focus()});list.append(choice);languageButtons.set(k,choice)}
+ picker.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){e.preventDefault();picker.open=false;summary.focus();return}if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;const options=[...languageButtons.values()];if(!picker.open){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();picker.open=true;languageButtons.get(selected)?.focus()}return}const i=options.indexOf(d.activeElement);const j=e.key==='Home'?0:e.key==='End'?options.length-1:Math.max(0,Math.min(options.length-1,i+(e.key==='ArrowDown'?1:-1)));e.preventDefault();options[j]?.focus()});
+ d.addEventListener('pointerdown',e=>{if(picker.open&&!picker.contains(e.target))picker.open=false});
+ tools.append(label,picker,select);row.after(tools);
  const privacy=make('p','sl-country-voice-note'),status=make('p','sl-country-voice-status');privacy.id='sl-country-voice-privacy';status.id='sl-country-voice-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');tools.after(privacy,status);btn.setAttribute('aria-describedby',privacy.id+' '+status.id);
  const recognitionClass=()=>g.SpeechRecognition||g.webkitSpeechRecognition;
  const t=i=>words[selected][i];
- function paint(){area.dir=rtl.has(selected)?'rtl':'ltr';search.dir='auto';search.placeholder=t(0);search.setAttribute('aria-label',t(0));label.textContent=t(3);select.value=selected;privacy.textContent=t(6);btn.disabled=!recognitionClass();text.textContent=active?t(2):t(1);btn.setAttribute('aria-label',text.textContent);btn.setAttribute('aria-pressed',String(!!active));if(!recognitionClass())notice='error';status.textContent=notice==='listen'?t(4):notice==='error'?t(5):''}
+ let paintedLang='';
+ function paint(){area.dir=rtl.has(selected)?'rtl':'ltr';area.lang=selected;search.dir='auto';search.placeholder=t(0);search.setAttribute('aria-label',t(0));label.textContent=t(3);select.value=selected;summary.setAttribute('aria-label',t(3)+': '+languages[selected][0]);if(paintedLang!==selected){paintedLang=selected;selectedFlag.replaceChildren(flagIcon(selected));selectedName.textContent=languages[selected][0];for(const [k,b] of languageButtons)b.setAttribute('aria-pressed',String(k===selected))}privacy.textContent=t(6);btn.disabled=!recognitionClass();text.textContent=active?t(2):t(1);btn.setAttribute('aria-label',text.textContent);btn.setAttribute('aria-pressed',String(!!active));if(!recognitionClass())notice='error';status.textContent=notice==='listen'?t(4):notice==='error'?t(5):''}
  function clear(){clearTimeout(timer);timer=0}
  function cancel(showError=false){const r=active;active=null;clear();if(r)try{r.abort()}catch(_){}notice=showError?'error':'';paint()}
  function start(){
@@ -104,7 +125,7 @@ function mount({search,onChange}){
  select.addEventListener('change',()=>{const next=lang(select.value);cancel();selected=next;try{g.localStorage.setItem('sl-world-country-language-v1',selected)}catch(_){}paint();onChange?.()});
  const onHide=()=>{if(d.hidden&&active)cancel()};d.addEventListener('visibilitychange',onHide);g.addEventListener('pagehide',()=>{if(active)cancel()});
  paint();
- return {name:c=>regionName(c,selected),filter:(countries,q)=>searchCountries(countries,q,selected),count:(n,total)=>t(7)+': '+n+' / '+total,noResults:()=>t(8),visit:()=>t(9),language:()=>selected};
+ return {name:c=>regionName(c,selected),filter:(countries,q)=>searchCountries(countries,q,selected),exact:(countries,q)=>exactCountries(countries,q,selected),count:(n,total)=>t(7)+': '+n+' / '+total,noResults:()=>t(8),visit:()=>t(9),language:()=>selected};
 }
-g.SLCountryVoice=Object.freeze({lang,regionName,searchCountries,mount,locales:Object.freeze(Object.keys(words))});
+g.SLCountryVoice=Object.freeze({lang,regionName,searchCountries,exactCountries,mount,locales:Object.freeze(Object.keys(words))});
 })(window);
