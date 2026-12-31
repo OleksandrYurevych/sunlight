@@ -64,7 +64,7 @@ function searchCountries(countries,q,l){
  if(exact.length)return exact;
  return countries.filter(c=>countryNames(c,l).some(x=>x.includes(t)||(ct.length>=3&&compact(x).includes(ct))));
 }
-function mount({search,onChange}){
+function mount({search,onChange,onVoiceResult}){
  if(!search?.parentElement)return null;
  const d=search.ownerDocument,area=search.parentElement;
  const make=(tag,cls)=>{const n=d.createElement(tag);if(cls)n.className=cls;return n};
@@ -114,7 +114,7 @@ function mount({search,onChange}){
   if(dead)return;if(active){cancel();return}const C=recognitionClass();if(!C){notice='error';paint();return}
   try{
    const r=new C();active=r;r.lang=speechCodes[selected]||selected;r.continuous=false;r.interimResults=false;r.maxAlternatives=1;notice='listen';paint();
-   r.onresult=e=>{if(active!==r)return;let transcript='';for(let i=e.resultIndex||0;i<e.results.length;i++){if(e.results[i].isFinal===false)continue;transcript+=e.results[i][0]?.transcript||''}transcript=transcript.trim();if(!transcript)return;cancel();search.value=transcript.slice(0,200);search.dispatchEvent(new Event('input',{bubbles:true}));search.focus()};
+   r.onresult=e=>{if(active!==r)return;let transcript='';for(let i=e.resultIndex||0;i<e.results.length;i++){if(e.results[i].isFinal===false)continue;transcript+=e.results[i][0]?.transcript||''}transcript=transcript.trim();if(!transcript)return;cancel();search.value=transcript.slice(0,200);search.dispatchEvent(new Event('input',{bubbles:true}));if(onVoiceResult?.()!==true)search.focus()};
    r.onerror=()=>{if(active===r)cancel(true)};
    r.onend=()=>{if(active===r)cancel(notice==='listen')};
    r.start();timer=g.setTimeout(()=>{if(active===r)cancel(true)},12000)
