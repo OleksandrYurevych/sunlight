@@ -35,7 +35,7 @@ dialog:modal::after{content:"";position:absolute;inset:0;background:#000;opacity
 <meta name="twitter:description" content="A global community built on kindness, friendship and helping one another.">
 <meta name="twitter:image" content="https://oleksandryurevych.github.io/sunlight/preview-v2.jpeg">
 <meta name="twitter:image:alt" content="Light of the Sun — Planet of Kindness. Earth, sunrise, dove and people joining hands.">
-<script src="https://unpkg.com/globe.gl"></script><script src="./earth-canvas.js?v=20261230-halo"></script>
+<script src="https://unpkg.com/globe.gl"></script><script src="./earth-canvas.js?v=20261230-halo"></script><script src="./country-voice-search.js?v=20261230-1"></script>
 <link rel="manifest" href="./manifest.webmanifest?v=2">
 <link rel="icon" type="image/webp" href="./planet-icon.png.webp">
 <link rel="apple-touch-icon" href="./planet-icon.png.webp">
@@ -626,6 +626,7 @@ const grid = document.getElementById("countryGrid");
 const search = document.getElementById("countrySearch");
 const count = document.getElementById("countryCount");
 const noResults = document.getElementById("noResults");
+let countryVoice=null;
 
 function normalizeText(value) {
   return value
@@ -639,7 +640,7 @@ function renderCountries() {
 
   const term = normalizeText(search.value);
 
-  const filtered = countries.filter(country =>
+  const filtered = countryVoice ? countryVoice.filter(countries,search.value) : countries.filter(country =>
     normalizeText(country.name + " " + country.aliases)
       .includes(term) ||
     country.code.toLowerCase() === term
@@ -663,11 +664,11 @@ function renderCountries() {
 
     const title = document.createElement("span");
     title.className = "country-name";
-    title.textContent = country.name;
+    title.textContent = countryVoice ? countryVoice.name(country) : country.name;
 
     const note = document.createElement("div");
     note.className = "card-note";
-    note.textContent = "Visit country community ↗";
+    note.textContent = (countryVoice ? countryVoice.visit() : "Visit country community")+" ↗";
 
     content.append(title,note);
     link.append(pin,content);
@@ -675,13 +676,14 @@ function renderCountries() {
 
   });
 
-  count.textContent =
-    `Showing ${filtered.length} of ${countries.length} country communities`;
+  count.textContent = countryVoice ? countryVoice.count(filtered.length,countries.length) : `Showing ${filtered.length} of ${countries.length} country communities`;
+  if(countryVoice)noResults.textContent=countryVoice.noResults();
 
   noResults.style.display =
     filtered.length ? "none" : "block";
 }
 
+try{countryVoice=window.SLCountryVoice?.mount({search,onChange:renderCountries})||null}catch(error){console.warn("Country voice search unavailable",error)}
 search.addEventListener("input",renderCountries);
 
 document.getElementById("footerYear").textContent =
