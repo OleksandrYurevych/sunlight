@@ -1,10 +1,11 @@
-const CACHE_NAME = 'sunlight-v3-alarms';
+const CACHE_NAME = 'sunlight-v4-alarms';
 const HOME_URL = new URL('./', self.location.href).href;
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.add(HOME_URL))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -69,3 +70,5 @@ self.addEventListener('notificationclick',event=>{
   if(own){await own.navigate(REMINDER_URL);await own.focus();}else await self.clients.openWindow(REMINDER_URL);
  })());
 });
+
+self.addEventListener('message',event=>{if(event.data?.type==='SUN_GLOBE_ALARM_READY')event.ports?.[0]?.postMessage({ready:true,version:'alarm2'});});
