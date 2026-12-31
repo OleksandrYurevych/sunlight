@@ -44,7 +44,7 @@ container.addEventListener('mouseenter',()=>holdUntil=Infinity);container.addEve
 styleSelect.onchange=()=>loadTexture(styleSelect.value);
 document.getElementById('sl-earth-zoom-in').onclick=()=>deltaZoom(1.14);document.getElementById('sl-earth-zoom-out').onclick=()=>deltaZoom(.87);document.getElementById('sl-earth-reset').onclick=()=>{delete container.dataset.countryFocus;delete container.dataset.regionFocus;container.dispatchEvent(new CustomEvent('sl-country-focus',{detail:{code:''}}));lat=20;lng=10;holdUntil=Date.now()+1200;setZoom(.73)};
 let initial='marble';try{initial=localStorage.getItem('sl-earth-style-v1')||'marble'}catch{};const requested=new URL(location.href).searchParams.get('earth');if(styles[requested])initial=requested;
-if(window.ResizeObserver)new ResizeObserver(resize).observe(container);else window.addEventListener('resize',resize);resize();loadTexture(initial);if(container.dataset.countryFocus||container.dataset.regionFocus)focusCountry(container.dataset.countryFocus,window.SLCountryVoice?.regionById(container.dataset.regionFocus));
+if(window.ResizeObserver)new ResizeObserver(resize).observe(container);else window.addEventListener('resize',resize);resize();loadTexture(initial);if(container.dataset.countryFocus||container.dataset.regionFocus)focusCountry(container.dataset.countryFocus,window.SLCountryVoice?.regionById(container.dataset.regionFocus)||window.SLWorldGeoAtlas?.get(container.dataset.regionFocus));
 if(!reduce)setInterval(()=>{if(!document.hidden&&!searchHold&&pointer.size===0&&Date.now()>holdUntil){lng=(lng+.20)%360;dirty=true;draw()}},66);
 return true;
 };
