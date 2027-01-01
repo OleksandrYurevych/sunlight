@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sunlight-v4-alarms';
+const CACHE_NAME = 'sunlight-v5-compact-globe';
 const HOME_URL = new URL('./', self.location.href).href;
 
 self.addEventListener('install', event => {

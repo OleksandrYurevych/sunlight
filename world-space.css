@@ -39,3 +39,19 @@ body .country-card:hover,body .info-card:hover{border-color:#ffd76a;background:r
 body #globe-container{--earth-halo-rgb:101,207,255;--earth-halo-radius:73%;--earth-halo-mid:81%;--earth-halo-end:95%;overflow:visible}
 body #globe-container::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle closest-side at 50% 50%,rgba(var(--earth-halo-rgb),.24) 0%,rgba(var(--earth-halo-rgb),.24) var(--earth-halo-radius),rgba(var(--earth-halo-rgb),.08) var(--earth-halo-mid),rgba(var(--earth-halo-rgb),0) var(--earth-halo-end),transparent 100%)}
 #globe-container .sl-earth-flat-canvas{filter:none!important}
+
+/* Mobile only: two native pickers and all zoom buttons share a single row. */
+@media(max-width:500px){
+  #sl-world-panel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) max-content;align-items:center;justify-content:stretch;gap:4px;width:100%;max-width:100%;min-width:0;padding:4px;border-radius:13px}
+  #sl-world-panel label{display:block;position:relative;min-width:0;max-width:none}
+  #sl-world-panel .sl-world-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+  #sl-world-panel select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:none;min-height:36px;height:36px;padding:3px 4px;font-size:12px;text-overflow:ellipsis}
+  #sl-world-panel .sl-world-zoom{display:flex;flex-wrap:nowrap;gap:3px;min-width:0}
+  #sl-world-panel .sl-world-zoom button{box-sizing:border-box;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;font-size:18px;flex:none}
+  #sl-site-assistant-launcher{transform:translateY(var(--sl-world-bee-shift,0px))}
+}
+@media(min-width:370px) and (max-width:500px){
+  #sl-world-panel{gap:5px;padding:5px}
+  #sl-world-panel select{min-height:39px;height:39px;font-size:13px}
+  #sl-world-panel .sl-world-zoom button{width:39px;min-width:39px;height:39px;min-height:39px}
+}
